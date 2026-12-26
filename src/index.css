@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-linen: #f3efe9;
+  --color-paper: #faf3e3;
+  --color-paper-deep: #f2e8d2;
+  --color-paper-rule: #d9ccb4;
+  --color-plum: #3e2f3d;
+  --color-plum-hover: #2f232e;
+  --color-plum-soft: #634d61;
+  --color-gold: #8c6e41;
+  --color-ink: #2b2320;
+  --color-ink-muted: #695e57;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-linen);
+    color: var(--color-ink);
+  }
+
+  /* Remove browser number input spin arrows for crisp aligned pricing inputs */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle fine linen paper texture purely with CSS gradients */
+.cream-paper {
+  background-color: #faf3e3;
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 252, 244, 0.72) 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 100%, rgba(235, 221, 195, 0.35) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.35) 0%, rgba(244, 234, 212, 0.25) 100%);
+}
+
+/* Print only the receipt when invoking browser print */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-receipt {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Lavenshine Blossom",
+  "description": "Billing and artisanal cream receipt studio for Lavenshine Blossom — Artisanal Bakery. Create orders, apply optional discount, GST, and delivery charges, and export receipts as PNG or PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
